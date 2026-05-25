@@ -1,0 +1,77 @@
+﻿
+@model HomeVM
+<div class="form-card">
+    <h2 class="text-center fw-bold mb-3" style="color: #222;">Travel reservation form</h2>
+    <p class="text-muted small mb-4">* denotes mandatory</p>
+
+    <form>
+        <div class="mb-3">
+            <label for="firstName" class="form-label form-label-custom">First Name*</label>
+            <input type="text" class="form-control" id="firstName" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="lastName" class="form-label form-label-custom">Last Name*</label>
+            <input type="text" class="form-control" id="lastName" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label form-label-custom">Email Address*</label>
+            <input type="email" class="form-control" id="email" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="tourPackage" class="form-label form-label-custom">Select Tour Package*</label>
+            <select class="form-select" id="tourPackage" required>
+                @foreach (var city in Model.Cities)
+                {
+                    <option value="@city.Id" selected>@city.Name</option>
+                }
+
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label form-label-dark">What would you want to avail?*</label>
+
+            <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" value="boarding" id="chkBoarding">
+                <label class="form-check-label" aria-label="Boarding" for="chkBoarding">Boarding</label>
+            </div>
+
+            <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" value="fooding" id="chkFooding">
+                <label class="form-check-label" aria-label="Fooding" for="chkFooding">Fooding</label>
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" value="sightseeing" id="chkSightseeing">
+                <label class="form-check-label" aria-label="Sightseeing" for="chkSightseeing">Sightseeing</label>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="couponCode" class="form-label form-label-dark">Discount Coupon Code:</label>
+            <input type="text" class="form-control" id="couponCode">
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label form-label-custom">Terms and conditions*</label>
+
+            <div class="form-check mb-1">
+                <input class="form-check-input" type="radio" name="terms" id="radAgree" checked required>
+                <label class="form-check-label text-danger fw-medium" for="radAgree">I agree</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="terms" id="radDisagree" required>
+                <label class="form-check-label text-danger fw-medium" for="radDisagree">I disagree</label>
+            </div>
+        </div>
+
+        <div class="mt-2">
+            <button type="submit" class="btn btn-submit">Complete Reservation</button>
+        </div>
+    </form>
+</div>

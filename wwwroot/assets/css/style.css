@@ -1,0 +1,38 @@
+ body {
+            background-color: #cbd5e1; /* Görseldeki dış arka plan rengi */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .form-card {
+            background-color: #f1f3ee; /* Formun iç arka plan rengi */
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 550px;
+            width: 100%;
+            padding: 40px;
+        }
+        .form-label-custom {
+            color: #b22222; /* Kırmızı etiket rengi */
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .form-label-dark {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .btn-submit {
+            background-color: #e2e8f0;
+            border: 1px solid #a1a1aa;
+            color: #333;
+            padding: 6px 12px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #cbd5e1;
+            border-color: #71717a;
+        }
